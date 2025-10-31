@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: Phalcon Skeleton API
+  version: 1.0.0
+  description: Basic API for health checks and scaffolding.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/health:
+    get:
+      summary: Health check
+      operationId: health
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  time:
+                    type: string
+                    format: date-time
+                  app:
+                    type: string
+                    example: phalcon-skeleton
+                  version:
+                    type: string
+                    example: 1.0.0

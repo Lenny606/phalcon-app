@@ -1,0 +1,54 @@
+{
+  "name": "tomas/phalcon-skeleton",
+  "description": "Phalcon 6 development skeleton with Docker, web + api modules, testing, and CI",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "ext-phalcon": "*",
+    "ext-psr": "*",
+    "ext-redis": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "require-dev": {
+    "phalcon/ide-stubs": "^6.2",
+    "codeception/codeception": "^5.1",
+    "codeception/module-phpbrowser": "^4.0",
+    "codeception/module-asserts": "^3.0",
+    "phpstan/phpstan": "^1.12",
+    "friendsofphp/php-cs-fixer": "^3.64"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "@ensure-storage"
+    ],
+    "post-update-cmd": [
+      "@ensure-storage"
+    ],
+    "ensure-storage": [
+      "php -r \"@mkdir('storage/cache', 0777, true); @mkdir('storage/logs', 0777, true);\""
+    ],
+    "start": [
+      "docker compose up -d --build"
+    ],
+    "stop": [
+      "docker compose down"
+    ],
+    "test": [
+      "vendor/bin/codecept build",
+      "vendor/bin/codecept run"
+    ],
+    "lint": [
+      "php -l app",
+      "vendor/bin/phpstan analyse app -l 6"
+    ],
+    "fix": [
+      "vendor/bin/php-cs-fixer fix --using-cache=no"
+    ]
+  }
+}

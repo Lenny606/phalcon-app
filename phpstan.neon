@@ -1,0 +1,11 @@
+parameters:
+  level: 6
+  paths:
+    - app
+  inferPrivatePropertyTypeFromConstructor: true
+  checkMissingIterableValueType: false
+  ignoreErrors:
+    - '#Call to an undefined method Phalcon\\.*#'
+    - '#Property Phalcon\\.*#'
+  bootstrapFiles:
+    - vendor/autoload.php

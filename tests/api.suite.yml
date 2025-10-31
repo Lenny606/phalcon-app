@@ -1,0 +1,7 @@
+suite_namespace: App\Tests\Api
+actor_suffix: Tester
+modules:
+  enabled:
+    - PhpBrowser:
+        url: http://nginx
+    - Asserts

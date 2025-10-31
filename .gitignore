@@ -1,0 +1,23 @@
+# Composer
+/vendor/
+/composer.lock
+
+# Environment
+/.env
+
+# IDE
+/.idea/
+.vscode/
+
+# Node (if used later)
+/node_modules/
+
+# Cache & logs
+/storage/cache/
+/storage/logs/
+
+# PHP-CS-Fixer cache
+/.php-cs-fixer.cache
+
+# Docker
+/.DS_Store
